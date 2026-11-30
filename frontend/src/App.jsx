@@ -5,6 +5,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Sidebar from './components/Sidebar'
 import Footer from './components/Footer'
+import Furniture from './components/Furniture'
 
 import Dashboard from './pages/Dashboard'
 import Listings from './pages/Listings'
@@ -38,6 +39,8 @@ function App() {
                         <Route path="/search" element={<Search />} />
 
                         <Route path="/enquiries" element={<Enquiries />} />
+
+                        <Route path="/furniture-api" element={<Furniture />} />
 
                     </Routes>
 
