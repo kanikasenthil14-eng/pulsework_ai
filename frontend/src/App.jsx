@@ -40,7 +40,8 @@ function App() {
 
                         <Route path="/enquiries" element={<Enquiries />} />
 
-                        <Route path="/furniture-api" element={<Furniture />} />
+                        <Route path="/data" element={<Furniture />} />
+                        
 
                     </Routes>
 

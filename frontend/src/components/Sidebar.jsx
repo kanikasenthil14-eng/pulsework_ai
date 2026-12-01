@@ -1,6 +1,6 @@
 
 import React from 'react'
-import { NavLink } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
 function Sidebar() {
     return (
@@ -13,59 +13,71 @@ function Sidebar() {
             <ul className="space-y-4">
 
                 <li>
-                    <NavLink
+                    <Link
                         to="/"
                         className={({ isActive }) =>
                             isActive ? "text-blue-600 font-bold" : "text-gray-700"
                         }
                     >
                         Dashboard
-                    </NavLink>
+                    </Link>
                 </li>
 
                 <li>
-                    <NavLink
+                    <Link
                         to="/listings"
                         className={({ isActive }) =>
                             isActive ? "text-blue-600 font-bold" : "text-gray-700"
                         }
                     >
                         Furniture Listings
-                    </NavLink>
+                    </Link>
                 </li>
 
                 <li>
-                    <NavLink
+                    <Link
                         to="/add-furniture"
                         className={({ isActive }) =>
                             isActive ? "text-blue-600 font-bold" : "text-gray-700"
                         }
                     >
                         Add Furniture
-                    </NavLink>
+                    </Link>
                 </li>
 
                 <li>
-                    <NavLink
+                    <Link
                         to="/search"
                         className={({ isActive }) =>
                             isActive ? "text-blue-600 font-bold" : "text-gray-700"
                         }
                     >
                         Search Furniture
-                    </NavLink>
+                    </Link>
                 </li>
 
                 <li>
-                    <NavLink
+                    <Link
                         to="/enquiries"
                         className={({ isActive }) =>
                             isActive ? "text-blue-600 font-bold" : "text-gray-700"
                         }
                     >
                         Seller Enquiries
-                    </NavLink>
+                    </Link>
                 </li>
+
+                <li>
+                    <Link
+                        to="/data"
+                        className={({ isActive }) =>
+                            isActive ? "text-blue-600 font-bold" : "text-gray-700"
+                        }
+                    >
+                        Furniture Data
+                    </Link>
+                </li>
+
 
             </ul>
         </div>
