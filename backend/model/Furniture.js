@@ -6,21 +6,19 @@ const studentSchema=new mongoose.Schema({
         required:true,
         trim:true
     },
-    email:{
+    condition:{
         type:String,
         required:true,
-        unique:true,
-        trim:true,
-        lowercase:true
+        trim:true
     },
-    department:{
+    material:{
         type:String,
         required:true,
+        trim:true
     },
-    age:{
+    price:{
         type:Number,
-        min:18,
-        maz:50,
+        trim:true,
         required:true
     }
 })

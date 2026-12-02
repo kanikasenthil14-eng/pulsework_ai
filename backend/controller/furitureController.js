@@ -1,4 +1,4 @@
-import Student from "../model/Student.js";
+import Student from "../model/Furniture.js";
 //get aa students
 export const getStudents=async(requestAnimationFrame,res)=>{
     const students=await Student.find();
@@ -16,7 +16,7 @@ export const getStudentById=async(req,res)=>{
     const student=await Student.findById(req.params.id);
     if(!student){
         return res.status(404).json({
-            "message":"student not found"
+            "message":" not found"
         })
     }
     res.status(200).json(student);
@@ -29,7 +29,7 @@ export const updateStudent=async(req,res)=>{
     )
     if(!student){
         return res.status(404).json({
-            "message":"student not found"
+            "message":" not found"
         })
     }
     res.status(201).json(student);
@@ -38,11 +38,11 @@ export const updateStudent=async(req,res)=>{
 //delete student
 export const deleteStudent=async(req,res)=>{
     const student=await Student.findByIdAndDelete(
-        req.params.findById
+        req.params.id
     )
     if(!student){
         return res.status(404).json({
-            "message":"student not found"
+            "message":" not found"
         })
     }
     res.status(200).json({

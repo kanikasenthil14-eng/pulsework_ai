@@ -1,153 +1,244 @@
 
-import React, { useState } from 'react'
-import axios from 'axios'
+import React, { useState, useEffect } from 'react'
 import { Button } from './ui/button'
 
-// Axios configuration
-const allowedDomain = "http://localhost:5000"
+import {
+    getFurniture,
+    addFurniture,
+    updateFurniture,
+    deleteFurniture
+} from "../services/FurnitureApi";
 
-const api = axios.create({
-    baseURL: allowedDomain
-})
-
-// Domain whitelisting
-api.interceptors.request.use((config) => {
-    const url = new URL(config.url, config.baseURL)
-
-    if (url.origin !== allowedDomain) {
-        throw new Error("Request to unallowed domain")
-    }
-
-    return config
-})
-
-const Furniture = () => {
+function Furniture() {
 
     const [furniture, setFurniture] = useState([])
-    const [Name, setName] = useState("")
-    const [condition, setCondition] = useState("")
-    const [material, setMaterial] = useState("")
-    const [price, setPrice] = useState("")
 
-    // GET furniture
-    const getFurniture = async () => {
+    const [formData, setFormData] = useState({
+        name: "",
+        condition: "",
+        material: "",
+        price: ""
+    })
+
+    const [editId, setEditId] = useState(null)
+
+    // GET - Fetch furniture
+    const fetchFurniture = async () => {
         try {
-            const response = await api.get("/furniture")
-            setFurniture(response.data)
+            const data = await getFurniture()
+            setFurniture(data)
         } catch (error) {
             console.error("Error fetching furniture:", error)
         }
     }
 
-    // POST furniture
-    const addFurniture = async () => {
+    useEffect(() => {
+        fetchFurniture()
+    }, [])
+
+    // Handle input changes
+    const handleChange = (e) => {
+        setFormData({
+            ...formData,
+            [e.target.name]: e.target.value
+        })
+    }
+
+    // POST - Add furniture
+    // PUT - Update furniture
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+
         try {
-            const response = await api.post("/furniture", {
-                Name, condition, material, price
+            const furnitureData = {
+                ...formData,
+                price: Number(formData.price)
+            }
+
+            if (editId) {
+                await updateFurniture(editId, furnitureData)
+                alert("Furniture updated successfully")
+            } else {
+                await addFurniture(furnitureData)
+                alert("Furniture added successfully")
+            }
+
+            setFormData({
+                name: "",
+                condition: "",
+                material: "",
+                price: ""
             })
 
-            setFurniture([...furniture, response.data])
+            setEditId(null)
 
-            setName("")
-            setCondition("")
-            setMaterial("")
-            setPrice("")
+            fetchFurniture()
+
         } catch (error) {
-            console.error("Error adding furniture:", error)
+            console.log(error)
+            alert(error.response?.data?.message || "Something went wrong")
         }
     }
 
-    // PUT furniture
-    const updateFurniture = async (id) => {
+    // Edit furniture
+    const handleEdit = (item) => {
+        setFormData({
+            name: item.name,
+            condition: item.condition,
+            material: item.material,
+            price: item.price
+        })
+
+        setEditId(item._id)
+    }
+
+    // DELETE - Delete furniture
+    const handleDelete = async (id) => {
         try {
-            const response = await api.put(`/furniture/${id}`, {
-                Name, condition, material, price
-            })
+            await deleteFurniture(id)
+            alert("Furniture deleted successfully")
+            fetchFurniture()
 
-            const updatedFurniture = furniture.map((item) =>
-                item.id === id ? response.data : item
-            )
-
-            setFurniture(updatedFurniture)
         } catch (error) {
-            console.error("Error updating furniture:", error)
+            console.log(error)
+            alert("Error deleting furniture")
         }
     }
 
-    // DELETE furniture
-    const deleteFurniture = async (id) => {
-        try {
-            await api.delete(`/furniture/${id}`)
+    // Cancel update
+    const handleCancel = () => {
+        setEditId(null)
 
-            const deletedFurniture = furniture.filter(
-                (item) => item.id !== id
-            )
-
-            setFurniture(deletedFurniture)
-        } catch (error) {
-            console.error("Error deleting furniture:", error)
-        }
+        setFormData({
+            name: "",
+            condition: "",
+            material: "",
+            price: ""
+        })
     }
 
     return (
-        <div>
-            <h2 className="text-xl font-semibold">Furniture Data</h2>
+        <div className="p-6">
 
-            <Button onClick={getFurniture}>Get Furniture</Button>
+            <h1 className="text-xl font-semibold">
+                Furniture Catalog
+            </h1>
 
-            <br /><br />
+            <h2 className="font-semibold mt-4">
+                {editId ? "Update Furniture" : "Add Furniture"}
+            </h2>
 
-            <input
-                placeholder="Furniture Name"
-                value={Name}
-                onChange={(e) => setName(e.target.value)}
-            />
+            <form onSubmit={handleSubmit}>
 
-            <input
-                placeholder="Condition"
-                value={condition}
-                onChange={(e) => setCondition(e.target.value)}
-            />
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter Furniture Name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                />
 
-            <input
-                placeholder="Material"
-                value={material}
-                onChange={(e) => setMaterial(e.target.value)}
-            />
+                <br /><br />
 
-            <input
-                placeholder="Price"
-                value={price}
-                onChange={(e) => setPrice(e.target.value)}
-            />
+                <input
+                    type="text"
+                    name="condition"
+                    placeholder="Enter Condition"
+                    value={formData.condition}
+                    onChange={handleChange}
+                    required
+                />
 
-            <Button onClick={addFurniture}>Add Furniture</Button>
+                <br /><br />
 
-            <ul>
-                {furniture.map((item) => (
-                    <li key={item.id}>
-                        {item.Name} - {item.condition} -
-                        {item.material} - ₹{item.price}
+                <input
+                    type="text"
+                    name="material"
+                    placeholder="Enter Material"
+                    value={formData.material}
+                    onChange={handleChange}
+                    required
+                />
 
-                        <Button onClick={() => {
-                            setName(item.Name)
-                            setCondition(item.condition)
-                            setMaterial(item.material)
-                            setPrice(item.price)
-                        }}>
-                            Edit
-                        </Button>
+                <br /><br />
 
-                        <Button onClick={() => updateFurniture(item.id)}>
-                            Update
-                        </Button>
+                <input
+                    type="number"
+                    name="price"
+                    placeholder="Enter Price"
+                    value={formData.price}
+                    onChange={handleChange}
+                    min="0"
+                    required
+                />
 
-                        <Button onClick={() => deleteFurniture(item.id)}>
-                            Delete
-                        </Button>
-                    </li>
-                ))}
-            </ul>
+                <br /><br />
+
+                <Button type="submit">
+                    {editId ? "Update Furniture" : "Add Furniture"}
+                </Button>
+
+                {editId && (
+                    <Button
+                        type="button"
+                        onClick={handleCancel}
+                    >
+                        Cancel
+                    </Button>
+                )}
+
+            </form>
+
+            <hr className="my-4" />
+
+            <h2 className="font-semibold">
+                Furniture List
+            </h2>
+
+            <table border="1" cellPadding="10">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Condition</th>
+                        <th>Material</th>
+                        <th>Price</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {furniture.map((item) => (
+                        <tr key={item._id}>
+
+                            <td>{item.Name}</td>
+                            <td>{item.condition}</td>
+                            <td>{item.material}</td>
+                            <td>₹{item.price}</td>
+
+                            <td>
+                                <Button
+                                    type="button"
+                                    onClick={() => handleEdit(item)}
+                                >
+                                    Edit
+                                </Button>
+
+                                <Button
+                                    type="button"
+                                    onClick={() => handleDelete(item._id)}
+                                >
+                                    Delete
+                                </Button>
+                            </td>
+
+                        </tr>
+                    ))}
+                </tbody>
+
+            </table>
+
         </div>
     )
 }

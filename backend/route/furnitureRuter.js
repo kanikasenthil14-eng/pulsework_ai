@@ -6,7 +6,7 @@ import {
     getStudentById,
     updateStudent,
     deleteStudent }
-    from "../controller/StudentController.js"
+    from "../controller/furitureController.js"
     import validateSchema from "../middleware/validateSchema.js"
     const router=express.Router();
     router.get("/",getStudents);

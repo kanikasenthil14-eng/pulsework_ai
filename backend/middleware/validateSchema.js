@@ -1,15 +1,22 @@
 function validateSchema(req,res,next){
-    const {name,email,department,age}=req.body;
-    if(typeof name !=="string"||typeof email !=="string"||
-    typeof department !=="string"||typeof age !="number" ){
-        return res.json({
-            message:"invalid input"
-        })
+    const {name,condition,material,price}=req.body;
+    if(typeof name !=="string"||
+        typeof condition !=="string"||
+        typeof material !=="string"||
+        typeof price !=="number" ){
+            return res.status(400).json({
+                message:"invalid input"
+            })
     }
-    if(!name.trim==""||email.trimEnd==""||department.trim==""||age<18||age>50){
-        return res.json({
+    if(name.trim()==""||
+    condition.trim()==""||
+    material.trim()==""||
+    price<0){
+        return res.status(400).json({
             message:"invalid input"
         })
     }
     next();
 }
+
+export default validateSchema;
