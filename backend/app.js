@@ -21,6 +21,7 @@ app.get("/api/furniture",(req,res)=>{
         "message":"furniture api"
     })
 })
+
 app.get("/api/test",(req,res,next)=>{
     next(new Error("demo error"))
 })

@@ -20,6 +20,14 @@ const studentSchema=new mongoose.Schema({
         type:Number,
         trim:true,
         required:true
+    },
+    imagePublicId:{
+        type:String,
+        default:""
+    },
+    imageUrl:{
+        type:String,
+        default:""
     }
 })
 const Student=mongoose.model("Student",studentSchema);

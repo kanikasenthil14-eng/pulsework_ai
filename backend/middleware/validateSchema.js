@@ -1,9 +1,10 @@
 function validateSchema(req,res,next){
     const {name,condition,material,price}=req.body;
+    const studentAge=Number(price);
     if(typeof name !=="string"||
         typeof condition !=="string"||
         typeof material !=="string"||
-        typeof price !=="number" ){
+        price === undefined ||price==="" ){
             return res.status(400).json({
                 message:"invalid input"
             })
@@ -16,6 +17,7 @@ function validateSchema(req,res,next){
             message:"invalid input"
         })
     }
+    req.body.age=studentAge;
     next();
 }
 
