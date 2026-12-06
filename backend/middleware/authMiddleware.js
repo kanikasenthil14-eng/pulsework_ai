@@ -1,3 +1,4 @@
+
 import jwt from "jsonwebtoken";
 
 const authMiddleware = (req, res, next) => {
@@ -7,6 +8,12 @@ const authMiddleware = (req, res, next) => {
     if (!token) {
         return res.status(401).json({
             message: "Please login first"
+        });
+    }
+
+    if (!process.env.JWT_SECRET) {
+        return res.status(500).json({
+            message: "JWT secret is not configured"
         });
     }
 
@@ -23,8 +30,8 @@ const authMiddleware = (req, res, next) => {
 
     } catch (error) {
 
-        res.status(401).json({
-            message: "Invalid token"
+        return res.status(401).json({
+            message: "Invalid or expired token"
         });
     }
 };

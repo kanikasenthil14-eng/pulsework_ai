@@ -4,6 +4,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 
 import furnitureRouter from "./route/furnitureRuter.js";
+import aiRouter from "./route/aiRouter.js";
 import errorHandler from "./middleware/errorHandler.js";
 
 const app = express();
@@ -31,6 +32,9 @@ app.get("/api/test", (req, res) => {
 
 // Furniture routes
 app.use("/api/furniture", furnitureRouter);
+
+// AI routes
+app.use("/api/ai", aiRouter);
 
 // Not found route
 app.use((req, res) => {

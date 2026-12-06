@@ -12,6 +12,11 @@ const Dashboard = () => {
     const [Name, SetName] = useState("");
     const [loading, setLoading] = useState(true);
 
+    // Get logged-in user from localStorage
+    const storedUser = localStorage.getItem("user");
+    const currentUser = storedUser ? JSON.parse(storedUser) : null;
+    const isAdmin = currentUser?.role === "admin";
+
     useEffect(() => {
 
         const fetchData = async () => {
@@ -42,11 +47,14 @@ const Dashboard = () => {
                 Furniture Dashboard
             </h1>
 
-            <Link to="/add-furniture">
-                <Button className="mb-4">
-                    Add Furniture
-                </Button>
-            </Link>
+            {/* Only admins can add furniture */}
+            {isAdmin && (
+                <Link to="/add-furniture">
+                    <Button className="mb-4">
+                        Add Furniture
+                    </Button>
+                </Link>
+            )}
 
             <SearchFurniture
                 Name={Name}

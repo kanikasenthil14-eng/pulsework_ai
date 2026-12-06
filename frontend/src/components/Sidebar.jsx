@@ -3,6 +3,12 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 
 const Sidebar = () => {
+
+    // Get logged-in user from localStorage
+    const storedUser = localStorage.getItem("user");
+    const currentUser = storedUser ? JSON.parse(storedUser) : null;
+    const isAdmin = currentUser?.role === "admin";
+
     return (
         <div className="w-48 min-h-screen bg-gray-200 p-5 flex flex-col">
 
@@ -16,9 +22,12 @@ const Sidebar = () => {
                 Furniture Listings
             </Link>
 
-            <Link to="/add-furniture" className="mt-3 hover:underline">
-                Add Furniture
-            </Link>
+            {/* Admin-only links */}
+            {isAdmin && (
+                <Link to="/add-furniture" className="mt-3 hover:underline">
+                    Add Furniture
+                </Link>
+            )}
 
             <Link to="/search" className="mt-3 hover:underline">
                 Search Furniture
@@ -26,6 +35,10 @@ const Sidebar = () => {
 
             <Link to="/enquiries" className="mt-3 hover:underline">
                 Seller Enquiries
+            </Link>
+
+            <Link to="/ai-summarizer" className="mt-3 hover:underline">
+                AI Summarizer
             </Link>
 
             <Link to="/register" className="mt-3 hover:underline">
