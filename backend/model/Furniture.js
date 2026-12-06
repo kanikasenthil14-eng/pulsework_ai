@@ -1,36 +1,49 @@
 import mongoose from "mongoose";
 
-const studentSchema=new mongoose.Schema({
-    name:{
-        type:String,
-        required:true,
-        trim:true
+const furnitureSchema = new mongoose.Schema({
+
+    name: {
+        type: String,
+        required: true,
+        trim: true
     },
-    condition:{
-        type:String,
-        required:true,
-        trim:true
+
+    condition: {
+        type: String,
+        required: true,
+        enum: ["Excellent", "Good", "Fair"]
     },
-    material:{
-        type:String,
-        required:true,
-        trim:true
+
+    material: {
+        type: String,
+        required: true,
+        trim: true
     },
-    price:{
-        type:Number,
-        trim:true,
-        required:true
+
+    price: {
+        type: Number,
+        required: true,
+        min: 0
     },
-    imagePublicId:{
-        type:String,
-        default:""
+
+    dimensions: {
+        type: String,
+        required: true,
+        trim: true
     },
-    imageUrl:{
-        type:String,
-        default:""
+
+    imagePublicId: {
+        type: String,
+        default: ""
+    },
+
+    imageUrl: {
+        type: String,
+        default: ""
     }
-})
-const Student=mongoose.model("Student",studentSchema);
 
+}, { timestamps: true });
 
-export default Student ;
+const Furniture = mongoose.model("Furniture", furnitureSchema);
+
+export default Furniture;

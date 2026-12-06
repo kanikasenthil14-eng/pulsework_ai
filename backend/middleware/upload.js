@@ -1,23 +1,30 @@
-import path from 'path';
-import multer from 'multer';
-//disk storage = we can upload images to the disk storage of our server\
+import path from "path";
+import multer from "multer";
+
 const storage = multer.memoryStorage();
 
-
 const fileFilter = (req, file, cb) => {
-    const allowed=['.jpeg', '.jpg', '.png', '.gif', '.pdf'];
-    if (allowed.includes(path.extname(file.originalname).toLowerCase())) {
+
+    const allowed = [".jpeg", ".jpg", ".png", ".webp"];
+
+    const extension = path.extname(file.originalname).toLowerCase();
+
+    if (
+        allowed.includes(extension) &&
+        file.mimetype.startsWith("image/")
+    ) {
         cb(null, true);
-    }else{
-        cb(new Error("Invalid file type"),false);
+    } else {
+        cb(new Error("Invalid image type"));
     }
 };
 
-const upload = multer(
-    {   
-        storage: storage,
-        fileFilter: fileFilter,
-        limits: {fileSize: 5 * 1024 * 1024} //5MB limit
-    });
+const upload = multer({
+    storage: storage,
+    fileFilter: fileFilter,
+    limits: {
+        fileSize: 5 * 1024 * 1024
+    }
+});
 
 export default upload;

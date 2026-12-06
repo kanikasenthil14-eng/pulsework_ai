@@ -1,32 +1,40 @@
+import React from "react";
 
-import React from 'react'
+function FurnitureCard({ furniture }) {
 
-function FurnitureCard(props) {
     return (
         <div className="bg-white shadow-md rounded-lg p-4 m-4 w-64">
 
-            <h2 className="text-xl font-bold">
-                {props.Name}
+            {furniture.imageUrl && (
+                <img
+                    src={furniture.imageUrl}
+                    alt={furniture.name}
+                    className="w-full h-40 object-cover rounded"
+                />
+            )}
+
+            <h2 className="text-xl font-bold mt-3">
+                {furniture.name}
             </h2>
 
             <p className="text-gray-600">
-                Condition: {props.condition}
+                Condition: {furniture.condition}
             </p>
 
             <p className="text-gray-600">
-                Material: {props.material}
+                Material: {furniture.material}
             </p>
 
             <p className="text-gray-600">
-                Price: ₹{props.price}
+                Dimensions: {furniture.dimensions}
             </p>
 
-            <button className="bg-blue-500 text-white px-4 py-2 rounded mt-3">
-                View Details
-            </button>
+            <p className="font-bold mt-2">
+                Price: ₹{furniture.price}
+            </p>
 
         </div>
-    )
+    );
 }
 
-export default FurnitureCard
+export default FurnitureCard;

@@ -1,31 +1,45 @@
-
 import express from "express";
 import helmet from "helmet";
-import errorHandler from "./middleware/errorHandler.js";
-import studentRouter from "./route/furnitureRuter.js"
 import cors from "cors";
+import cookieParser from "cookie-parser";
 
-const app=express();
+import furnitureRouter from "./route/furnitureRuter.js";
+import errorHandler from "./middleware/errorHandler.js";
+
+const app = express();
+
 app.use(cors({
-    origin: "http://localhost:5173"
+    origin: "http://localhost:5173",
+    credentials: true
 }));
-//read json  data from request body
-app.use(express.json());//reseve and send data in json format
-//add security header
+
+// Read JSON data
+app.use(express.json());
+
+// Read cookies
+app.use(cookieParser());
+
+// Security headers
 app.use(helmet());
-app.use("/api/furniture",studentRouter)//end point        after creating router folder
 
-//simple api route
-app.get("/api/furniture",(req,res)=>{
-    res.json({
-        "message":"furniture api"
-    })
-})
+// Test route
+app.get("/api/test", (req, res) => {
+    res.status(200).json({
+        message: "Backend is working"
+    });
+});
 
-app.get("/api/test",(req,res,next)=>{
-    next(new Error("demo error"))
-})
+// Furniture routes
+app.use("/api/furniture", furnitureRouter);
+
+// Not found route
+app.use((req, res) => {
+    res.status(404).json({
+        message: "Route not found"
+    });
+});
+
+// Global error handler
 app.use(errorHandler);
-
 
 export default app;

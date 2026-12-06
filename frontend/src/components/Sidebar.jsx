@@ -2,87 +2,42 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 
-function Sidebar() {
+const Sidebar = () => {
     return (
-        <div className="bg-gray-100 w-64 min-h-screen p-5">
+        <div className="w-48 min-h-screen bg-gray-200 p-5 flex flex-col">
 
-            <h2 className="text-xl font-bold mb-6">
-                Menu
-            </h2>
+            <h2 className="font-bold">Menu</h2>
 
-            <ul className="space-y-4">
+            <Link to="/" className="mt-3 hover:underline">
+                Dashboard
+            </Link>
 
-                <li>
-                    <Link
-                        to="/"
-                        className={({ isActive }) =>
-                            isActive ? "text-blue-600 font-bold" : "text-gray-700"
-                        }
-                    >
-                        Dashboard
-                    </Link>
-                </li>
+            <Link to="/listings" className="mt-3 hover:underline">
+                Furniture Listings
+            </Link>
 
-                <li>
-                    <Link
-                        to="/listings"
-                        className={({ isActive }) =>
-                            isActive ? "text-blue-600 font-bold" : "text-gray-700"
-                        }
-                    >
-                        Furniture Listings
-                    </Link>
-                </li>
+            <Link to="/add-furniture" className="mt-3 hover:underline">
+                Add Furniture
+            </Link>
 
-                <li>
-                    <Link
-                        to="/add-furniture"
-                        className={({ isActive }) =>
-                            isActive ? "text-blue-600 font-bold" : "text-gray-700"
-                        }
-                    >
-                        Add Furniture
-                    </Link>
-                </li>
+            <Link to="/search" className="mt-3 hover:underline">
+                Search Furniture
+            </Link>
 
-                <li>
-                    <Link
-                        to="/search"
-                        className={({ isActive }) =>
-                            isActive ? "text-blue-600 font-bold" : "text-gray-700"
-                        }
-                    >
-                        Search Furniture
-                    </Link>
-                </li>
+            <Link to="/enquiries" className="mt-3 hover:underline">
+                Seller Enquiries
+            </Link>
 
-                <li>
-                    <Link
-                        to="/enquiries"
-                        className={({ isActive }) =>
-                            isActive ? "text-blue-600 font-bold" : "text-gray-700"
-                        }
-                    >
-                        Seller Enquiries
-                    </Link>
-                </li>
+            <Link to="/register" className="mt-3 hover:underline">
+                Register
+            </Link>
 
-                <li>
-                    <Link
-                        to="/data"
-                        className={({ isActive }) =>
-                            isActive ? "text-blue-600 font-bold" : "text-gray-700"
-                        }
-                    >
-                        Furniture Data
-                    </Link>
-                </li>
+            <Link to="/login" className="mt-3 hover:underline">
+                Login
+            </Link>
 
-
-            </ul>
         </div>
     )
 }
 
 export default Sidebar
-

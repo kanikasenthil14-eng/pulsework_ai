@@ -1,8 +1,32 @@
+import React, { useEffect, useState } from "react";
 
-import React from 'react'
-import FurnitureCard from '../components/FurnitureCard'
+import FurnitureCard from "../components/FurnitureCard";
+import { getFurniture } from "../services/FurnitureApi";
 
 const Listings = () => {
+
+    const [furniture, setFurniture] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+
+        const fetchFurniture = async () => {
+
+            try {
+                const data = await getFurniture();
+                setFurniture(data);
+            } catch (error) {
+                console.error(error);
+            } finally {
+                setLoading(false);
+            }
+
+        };
+
+        fetchFurniture();
+
+    }, []);
+
     return (
         <div className="p-5">
 
@@ -10,33 +34,29 @@ const Listings = () => {
                 Furniture Listings
             </h1>
 
-            <div className="flex flex-wrap">
+            {loading ? (
+                <p>Loading...</p>
+            ) : (
 
-                <FurnitureCard
-                    Name="Wooden Chair"
-                    condition="Good"
-                    material="Wood"
-                    price="1500"
-                />
+                <div className="flex flex-wrap">
 
-                <FurnitureCard
-                    Name="Dining Table"
-                    condition="Excellent"
-                    material="Solid Wood"
-                    price="5000"
-                />
+                    {furniture.map((item) => (
+                        <FurnitureCard
+                            key={item._id}
+                            furniture={item}
+                        />
+                    ))}
 
-                <FurnitureCard
-                    Name="Sofa Set"
-                    condition="Good"
-                    material="Fabric"
-                    price="8000"
-                />
+                    {furniture.length === 0 && (
+                        <p>No furniture available.</p>
+                    )}
 
-            </div>
+                </div>
+
+            )}
 
         </div>
-    )
-}
+    );
+};
 
-export default Listings
+export default Listings;

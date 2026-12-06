@@ -1,17 +1,39 @@
+import React, { useState, useEffect } from "react";
 
-import React, { useState, useEffect } from 'react'
-import FurnitureCard from '../components/FurnitureCard'
-import SearchFurniture from '../components/SearchFurniture'
-import { Button } from '../components/ui/button'
-import { Link } from 'react-router-dom'
+import FurnitureCard from "../components/FurnitureCard";
+import SearchFurniture from "../components/SearchFurniture";
+import { getFurniture } from "../services/FurnitureApi";
+import { Link } from "react-router-dom";
+import { Button } from "../components/ui/button";
 
 const Dashboard = () => {
 
+    const [furniture, setFurniture] = useState([]);
     const [Name, SetName] = useState("");
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        console.log("Search name changed:", Name)
-    }, [Name]);
+
+        const fetchData = async () => {
+
+            try {
+                const data = await getFurniture();
+                setFurniture(data);
+            } catch (error) {
+                console.error(error);
+            } finally {
+                setLoading(false);
+            }
+
+        };
+
+        fetchData();
+
+    }, []);
+
+    const filteredFurniture = furniture.filter((item) =>
+        item.name.toLowerCase().includes(Name.toLowerCase())
+    );
 
     return (
         <div className="p-5 flex-1">
@@ -26,49 +48,36 @@ const Dashboard = () => {
                 </Button>
             </Link>
 
-            <SearchFurniture Name={Name} SetName={SetName} />
+            <SearchFurniture
+                Name={Name}
+                SetName={SetName}
+            />
 
-            <div className="flex flex-wrap">
+            {loading ? (
+                <p>Loading furniture...</p>
+            ) : (
 
-                {(Name === "" || "Wooden Chair".toLowerCase().includes(Name.toLowerCase())) &&
-                    <FurnitureCard
-                        Name="Wooden Chair"
-                        condition="Good"
-                        material="Wood"
-                        price="1500"
-                    />
-                }
+                <div className="flex flex-wrap">
 
-                {(Name === "" || "Dining Table".toLowerCase().includes(Name.toLowerCase())) &&
-                    <FurnitureCard
-                        Name="Dining Table"
-                        condition="Excellent"
-                        material="Solid Wood"
-                        price="5000"
-                    />
-                }
+                    {filteredFurniture.map((item) => (
+                        <FurnitureCard
+                            key={item._id}
+                            furniture={item}
+                        />
+                    ))}
 
-                {(Name === "" || "Sofa Set".toLowerCase().includes(Name.toLowerCase())) &&
-                    <FurnitureCard
-                        Name="Sofa Set"
-                        condition="Good"
-                        material="Fabric"
-                        price="8000"
-                    />
-                }
+                    {filteredFurniture.length === 0 && (
+                        <p className="text-red-500 p-4">
+                            No furniture found!
+                        </p>
+                    )}
 
-            </div>
+                </div>
 
-            {!["Wooden Chair", "Dining Table", "Sofa Set"].some(
-                item => item.toLowerCase().includes(Name.toLowerCase())
-            ) && (
-                <p className="text-red-500 font-bold p-4">
-                    No furniture found!
-                </p>
             )}
 
         </div>
-    )
-}
+    );
+};
 
-export default Dashboard
+export default Dashboard;

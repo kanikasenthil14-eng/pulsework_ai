@@ -2,10 +2,14 @@ import { Component } from "react";
 
 class ErrorBoundary extends Component {
 
-    state = { hasError: false };
+    state = {
+        hasError: false
+    };
 
     static getDerivedStateFromError() {
-        return { hasError: true };
+        return {
+            hasError: true
+        };
     }
 
     componentDidCatch(error) {
@@ -13,12 +17,15 @@ class ErrorBoundary extends Component {
     }
 
     render() {
+
         if (this.state.hasError) {
+
             return (
-                <p className="flex-1 p-6 text-red-500">
+                <p className="p-6 text-red-500">
                     Something went wrong. Please try again.
                 </p>
             );
+
         }
 
         return this.props.children;

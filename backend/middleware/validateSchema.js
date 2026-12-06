@@ -1,23 +1,40 @@
-function validateSchema(req,res,next){
-    const {name,condition,material,price}=req.body;
-    const studentAge=Number(price);
-    if(typeof name !=="string"||
-        typeof condition !=="string"||
-        typeof material !=="string"||
-        price === undefined ||price==="" ){
-            return res.status(400).json({
-                message:"invalid input"
-            })
-    }
-    if(name.trim()==""||
-    condition.trim()==""||
-    material.trim()==""||
-    price<0){
+function validateSchema(req, res, next) {
+
+    const name = req.body.Name ?? req.body.name;
+
+    const { condition, material, dimensions } = req.body;
+
+    const price = Number(req.body.price);
+
+    if (
+        typeof name !== "string" ||
+        typeof condition !== "string" ||
+        typeof material !== "string" ||
+        typeof dimensions !== "string" ||
+        req.body.price === undefined ||
+        req.body.price === ""
+    ) {
         return res.status(400).json({
-            message:"invalid input"
-        })
+            message: "Invalid input"
+        });
     }
-    req.body.age=studentAge;
+
+    if (
+        name.trim() === "" ||
+        material.trim() === "" ||
+        dimensions.trim() === "" ||
+        !["Excellent", "Good", "Fair"].includes(condition) ||
+        !Number.isFinite(price) ||
+        price <= 0
+    ) {
+        return res.status(400).json({
+            message: "Please enter valid furniture details"
+        });
+    }
+
+    req.body.name = name.trim();
+    req.body.price = price;
+
     next();
 }
 

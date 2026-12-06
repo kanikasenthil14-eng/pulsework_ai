@@ -13,6 +13,7 @@ import AddFurniture from './pages/AddFurniture'
 import Login from './pages/Login'
 import Search from './pages/Search'
 import Enquiries from './pages/Enquiries'
+import Register from './pages/Register'
 
 function App() {
     return (
@@ -20,32 +21,20 @@ function App() {
 
             <Navbar />
 
-            <div className="flex flex-col md:flex-row">
+            <div className="flex">
 
                 <Sidebar />
 
-                <div className="flex-1 p-5">
-
-                    <Routes>
-
-                        <Route path="/" element={<Dashboard />} />
-
-                        <Route path="/listings" element={<Listings />} />
-
-                        <Route path="/add-furniture" element={<AddFurniture />} />
-
-                        <Route path="/login" element={<Login />} />
-
-                        <Route path="/search" element={<Search />} />
-
-                        <Route path="/enquiries" element={<Enquiries />} />
-
-                        <Route path="/data" element={<Furniture />} />
-                        
-
-                    </Routes>
-
-                </div>
+                <Routes>
+                    <Route path="/" element={<Dashboard />} />
+                    <Route path="/listings" element={<Listings />} />
+                    <Route path="/add-furniture" element={<AddFurniture />} />
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/register" element={<Register />} />
+                    <Route path="/search" element={<Search />} />
+                    <Route path="/enquiries" element={<Enquiries />} />
+                    <Route path="/data" element={<Furniture />} />
+                </Routes>
 
             </div>
 

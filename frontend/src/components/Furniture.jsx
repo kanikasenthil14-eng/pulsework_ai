@@ -1,6 +1,6 @@
+import React, { useState, useEffect } from "react";
 
-import React, { useState, useEffect } from 'react'
-import { Button } from './ui/button'
+import { Button } from "./ui/button";
 
 import {
     getFurniture,
@@ -11,169 +11,175 @@ import {
 
 function Furniture() {
 
-    const [furniture, setFurniture] = useState([])
+    const [furniture, setFurniture] = useState([]);
 
     const [formData, setFormData] = useState({
         name: "",
         condition: "",
         material: "",
-        price: ""
-    })
+        price: "",
+        dimensions: ""
+    });
 
-    const [editId, setEditId] = useState(null)
+    const [editId, setEditId] = useState(null);
 
-    // GET - Fetch furniture
     const fetchFurniture = async () => {
+
         try {
-            const data = await getFurniture()
-            setFurniture(data)
+            const data = await getFurniture();
+            setFurniture(data);
         } catch (error) {
-            console.error("Error fetching furniture:", error)
+            console.error(error);
         }
-    }
+
+    };
 
     useEffect(() => {
-        fetchFurniture()
-    }, [])
+        fetchFurniture();
+    }, []);
 
-    // Handle input changes
     const handleChange = (e) => {
+
         setFormData({
             ...formData,
             [e.target.name]: e.target.value
-        })
-    }
+        });
 
-    // POST - Add furniture
-    // PUT - Update furniture
+    };
+
     const handleSubmit = async (e) => {
-        e.preventDefault()
+
+        e.preventDefault();
 
         try {
-            const furnitureData = {
+
+            const data = {
                 ...formData,
                 price: Number(formData.price)
-            }
+            };
 
             if (editId) {
-                await updateFurniture(editId, furnitureData)
-                alert("Furniture updated successfully")
+
+                await updateFurniture(editId, data);
+                alert("Furniture updated successfully");
+
             } else {
-                await addFurniture(furnitureData)
-                alert("Furniture added successfully")
+
+                await addFurniture(data);
+                alert("Furniture added successfully");
+
             }
 
             setFormData({
                 name: "",
                 condition: "",
                 material: "",
-                price: ""
-            })
+                price: "",
+                dimensions: ""
+            });
 
-            setEditId(null)
+            setEditId(null);
 
-            fetchFurniture()
+            fetchFurniture();
 
         } catch (error) {
-            console.log(error)
-            alert(error.response?.data?.message || "Something went wrong")
-        }
-    }
 
-    // Edit furniture
+            alert(error.response?.data?.message || "Something went wrong");
+
+        }
+
+    };
+
     const handleEdit = (item) => {
+
         setFormData({
             name: item.name,
             condition: item.condition,
             material: item.material,
-            price: item.price
-        })
+            price: item.price,
+            dimensions: item.dimensions
+        });
 
-        setEditId(item._id)
-    }
+        setEditId(item._id);
 
-    // DELETE - Delete furniture
+    };
+
     const handleDelete = async (id) => {
+
         try {
-            await deleteFurniture(id)
-            alert("Furniture deleted successfully")
-            fetchFurniture()
+
+            await deleteFurniture(id);
+
+            alert("Furniture deleted successfully");
+
+            fetchFurniture();
 
         } catch (error) {
-            console.log(error)
-            alert("Error deleting furniture")
+
+            alert(error.response?.data?.message || "Delete failed");
+
         }
-    }
 
-    // Cancel update
-    const handleCancel = () => {
-        setEditId(null)
-
-        setFormData({
-            name: "",
-            condition: "",
-            material: "",
-            price: ""
-        })
-    }
+    };
 
     return (
         <div className="p-6">
 
-            <h1 className="text-xl font-semibold">
-                Furniture Catalog
+            <h1 className="text-2xl font-bold">
+                Furniture CRUD
             </h1>
 
-            <h2 className="font-semibold mt-4">
-                {editId ? "Update Furniture" : "Add Furniture"}
-            </h2>
-
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} className="flex flex-col gap-3 mt-5">
 
                 <input
-                    type="text"
                     name="name"
-                    placeholder="Enter Furniture Name"
+                    placeholder="Furniture name"
                     value={formData.name}
                     onChange={handleChange}
                     required
+                    className="border p-2"
                 />
 
-                <br /><br />
-
-                <input
-                    type="text"
+                <select
                     name="condition"
-                    placeholder="Enter Condition"
                     value={formData.condition}
                     onChange={handleChange}
                     required
-                />
-
-                <br /><br />
+                    className="border p-2"
+                >
+                    <option value="">Select condition</option>
+                    <option value="Excellent">Excellent</option>
+                    <option value="Good">Good</option>
+                    <option value="Fair">Fair</option>
+                </select>
 
                 <input
-                    type="text"
                     name="material"
-                    placeholder="Enter Material"
+                    placeholder="Material"
                     value={formData.material}
                     onChange={handleChange}
                     required
+                    className="border p-2"
                 />
-
-                <br /><br />
 
                 <input
-                    type="number"
                     name="price"
-                    placeholder="Enter Price"
+                    type="number"
+                    placeholder="Price"
                     value={formData.price}
                     onChange={handleChange}
-                    min="0"
                     required
+                    className="border p-2"
                 />
 
-                <br /><br />
+                <input
+                    name="dimensions"
+                    placeholder="Dimensions"
+                    value={formData.dimensions}
+                    onChange={handleChange}
+                    required
+                    className="border p-2"
+                />
 
                 <Button type="submit">
                     {editId ? "Update Furniture" : "Add Furniture"}
@@ -182,7 +188,17 @@ function Furniture() {
                 {editId && (
                     <Button
                         type="button"
-                        onClick={handleCancel}
+                        variant="outline"
+                        onClick={() => {
+                            setEditId(null);
+                            setFormData({
+                                name: "",
+                                condition: "",
+                                material: "",
+                                price: "",
+                                dimensions: ""
+                            });
+                        }}
                     >
                         Cancel
                     </Button>
@@ -190,57 +206,62 @@ function Furniture() {
 
             </form>
 
-            <hr className="my-4" />
-
-            <h2 className="font-semibold">
+            <h2 className="text-xl font-bold mt-8 mb-4">
                 Furniture List
             </h2>
 
-            <table border="1" cellPadding="10">
+            <div className="overflow-x-auto">
 
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Condition</th>
-                        <th>Material</th>
-                        <th>Price</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
+                <table className="w-full border">
 
-                <tbody>
-                    {furniture.map((item) => (
-                        <tr key={item._id}>
-
-                            <td>{item.Name}</td>
-                            <td>{item.condition}</td>
-                            <td>{item.material}</td>
-                            <td>₹{item.price}</td>
-
-                            <td>
-                                <Button
-                                    type="button"
-                                    onClick={() => handleEdit(item)}
-                                >
-                                    Edit
-                                </Button>
-
-                                <Button
-                                    type="button"
-                                    onClick={() => handleDelete(item._id)}
-                                >
-                                    Delete
-                                </Button>
-                            </td>
-
+                    <thead>
+                        <tr>
+                            <th className="border p-2">Name</th>
+                            <th className="border p-2">Condition</th>
+                            <th className="border p-2">Material</th>
+                            <th className="border p-2">Price</th>
+                            <th className="border p-2">Actions</th>
                         </tr>
-                    ))}
-                </tbody>
+                    </thead>
 
-            </table>
+                    <tbody>
+
+                        {furniture.map((item) => (
+
+                            <tr key={item._id}>
+
+                                <td className="border p-2">{item.name}</td>
+                                <td className="border p-2">{item.condition}</td>
+                                <td className="border p-2">{item.material}</td>
+                                <td className="border p-2">₹{item.price}</td>
+
+                                <td className="border p-2">
+
+                                    <Button onClick={() => handleEdit(item)}>
+                                        Edit
+                                    </Button>
+
+                                    <Button
+                                        variant="destructive"
+                                        onClick={() => handleDelete(item._id)}
+                                    >
+                                        Delete
+                                    </Button>
+
+                                </td>
+
+                            </tr>
+
+                        ))}
+
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </div>
-    )
+    );
 }
 
-export default Furniture
+export default Furniture;

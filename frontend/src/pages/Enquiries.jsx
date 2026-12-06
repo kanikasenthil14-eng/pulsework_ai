@@ -1,7 +1,8 @@
-
-import React from 'react'
+import React from "react";
+import EnquiryForm from "../components/EnquiryForm";
 
 const Enquiries = () => {
+
     return (
         <div className="p-5">
 
@@ -11,18 +12,17 @@ const Enquiries = () => {
 
             <div className="bg-white shadow-md rounded-lg p-5">
 
-                <p className="text-gray-600">
-                    Manage enquiries from buyers about your furniture listings.
+                <p className="text-gray-600 mb-4">
+                    Send an enquiry to the furniture seller.
                 </p>
 
-                <p className="mt-4">
-                    No enquiries available.
-                </p>
+                <EnquiryForm />
 
             </div>
 
         </div>
-    )
-}
+    );
 
-export default Enquiries
+};
+
+export default Enquiries;
