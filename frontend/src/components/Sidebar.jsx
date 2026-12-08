@@ -41,6 +41,14 @@ const Sidebar = () => {
                 AI Summarizer
             </Link>
 
+            <Link to="/activity-feed" className="mt-3 hover:underline">
+                Activity Feed
+            </Link>
+
+            <Link to="/workspace-chat" className="mt-3 hover:underline">
+                Workspace Chat
+            </Link>
+
             <Link to="/register" className="mt-3 hover:underline">
                 Register
             </Link>

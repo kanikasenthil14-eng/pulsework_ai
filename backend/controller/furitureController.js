@@ -8,6 +8,8 @@ import User from "../model/user.js";
 
 import { uploadToCloudinary } from "../utils/uploadToCloudinary.js";
 import cloudinary from "../config/cloudinary.js";
+import { broadcastActivity } from "../utils/workspaceActivity.js";
+import logger from "../utils/logger.js";
 
 // GET all furniture
 export const getStudents = async (req, res, next) => {
@@ -61,6 +63,14 @@ export const addStudents = async (req, res, next) => {
             dimensions: req.body.dimensions,
             imageUrl,
             imagePublicId
+        });
+
+        // Broadcast activity and audit log
+        await broadcastActivity({
+            action: "furniture_added",
+            userName: req.user?.name || "Admin",
+            userId: req.user?.id || "unknown",
+            description: `Added furniture: ${furniture.name}`
         });
 
         res.status(201).json({
@@ -134,6 +144,14 @@ export const updateStudent = async (req, res, next) => {
             { new: true, runValidators: true }
         );
 
+        // Broadcast activity and audit log
+        await broadcastActivity({
+            action: "furniture_updated",
+            userName: req.user?.name || "Admin",
+            userId: req.user?.id || "unknown",
+            description: `Updated furniture: ${updatedFurniture.name}`
+        });
+
         res.status(200).json({
             message: "Furniture updated successfully",
             furniture: updatedFurniture
@@ -163,6 +181,14 @@ export const deleteStudent = async (req, res, next) => {
         }
 
         await Furniture.findByIdAndDelete(id);
+
+        // Broadcast activity and audit log
+        await broadcastActivity({
+            action: "furniture_deleted",
+            userName: req.user?.name || "Admin",
+            userId: req.user?.id || "unknown",
+            description: `Deleted furniture: ${furniture.name}`
+        });
 
         res.status(200).json({
             message: "Furniture deleted successfully"
@@ -256,6 +282,22 @@ export const loginStudent = async (req, res, next) => {
             secure: process.env.NODE_ENV === "production",
             sameSite: "lax",
             maxAge: 24 * 60 * 60 * 1000
+        });
+
+        // Audit log: user login (never log password or token)
+        logger.info({
+            event: "user_login",
+            userId: user._id,
+            userName: user.name,
+            role: user.role
+        });
+
+        // Broadcast login activity
+        await broadcastActivity({
+            action: "user_login",
+            userName: user.name,
+            userId: String(user._id),
+            description: `${user.name} logged in`
         });
 
         res.status(200).json({

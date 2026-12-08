@@ -16,6 +16,7 @@ const SearchFurniture = ({ Name, SetName }) => {
                 placeholder="Enter furniture name"
                 className="border p-2 rounded w-full"
             />
+            <button>search</button>
 
         </div>
     );

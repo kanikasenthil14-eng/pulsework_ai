@@ -17,6 +17,8 @@ import Search from './pages/Search'
 import Enquiries from './pages/Enquiries'
 import Register from './pages/Register'
 import AISummarizer from './pages/AISummarizer'
+import ActivityFeed from './pages/ActivityFeed'
+import WorkspaceChat from './pages/WorkspaceChat'
 
 function App() {
     return (
@@ -56,6 +58,8 @@ function App() {
                     />
 
                     <Route path="/ai-summarizer" element={<AISummarizer />} />
+                    <Route path="/activity-feed" element={<ActivityFeed />} />
+                    <Route path="/workspace-chat" element={<WorkspaceChat />} />
 
                 </Routes>
 
