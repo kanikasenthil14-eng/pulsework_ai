@@ -1,6 +1,4 @@
-
 import React, { useState } from "react";
-
 import { loginUser } from "../services/FurnitureApi";
 import { Button } from "../components/ui/button";
 import { Link, useNavigate } from "react-router-dom";
@@ -9,62 +7,44 @@ function Login() {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-
     const navigate = useNavigate();
 
     const handleLogin = async (e) => {
-
         e.preventDefault();
 
         try {
+            const response = await loginUser({ email, password });
 
-            const response = await loginUser({
-                email,
-                password
-            });
-
-            // Store user details for frontend RBAC
             if (!response.user) {
                 throw new Error("User details not received from backend");
             }
 
-            localStorage.setItem(
-                "user",
-                JSON.stringify(response.user)
-            );
+            localStorage.setItem("user", JSON.stringify(response.user));
 
-            alert(response.message || "Login successful");
-
-            setEmail("");
-            setPassword("");
-
-            navigate("/");
+            // Role-based redirect
+            if (response.user.role === "admin") {
+                navigate("/admin-dashboard");
+            } else {
+                navigate("/user-dashboard");
+            }
 
         } catch (error) {
-
-            console.log("Login error:", error);
-
             alert(
                 error.response?.data?.message ||
                 error.message ||
                 "Login failed"
             );
-
         }
-
     };
 
     return (
         <div className="max-w-md mx-auto p-6">
 
             <h2 className="text-2xl font-bold mb-5">
-                User Login
+                Login
             </h2>
 
-            <form
-                onSubmit={handleLogin}
-                className="flex flex-col gap-4"
-            >
+            <form onSubmit={handleLogin} className="flex flex-col gap-4">
 
                 <input
                     type="email"

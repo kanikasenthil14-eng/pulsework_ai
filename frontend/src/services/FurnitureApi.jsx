@@ -14,9 +14,27 @@ export const getFurniture = async () => {
     return response.data;
 };
 
+// GET - Search and filter furniture
+export const searchFurniture = async (params) => {
+    const response = await api.get("/search", { params });
+    return response.data;
+};
+
 // GET - Get furniture by ID
 export const getFurnitureById = async (id) => {
     const response = await api.get(`/${id}`);
+    return response.data;
+};
+
+// GET - Get seller info for a furniture item
+export const getSellerInfo = async (id) => {
+    const response = await api.get(`/${id}/seller`);
+    return response.data;
+};
+
+// GET - Get my furniture (admin only)
+export const getMyFurniture = async () => {
+    const response = await api.get("/my-furniture");
     return response.data;
 };
 
@@ -29,6 +47,12 @@ export const addFurniture = async (furniture) => {
 // PUT - Update furniture (admin only)
 export const updateFurniture = async (id, furniture) => {
     const response = await api.put(`/${id}`, furniture);
+    return response.data;
+};
+
+// PATCH - Update availability (admin only)
+export const updateAvailability = async (id, availability) => {
+    const response = await api.patch(`/${id}/availability`, { availability });
     return response.data;
 };
 
@@ -50,7 +74,19 @@ export const loginUser = async (user) => {
     return response.data;
 };
 
-// AI SUMMARIZE - sends task text to backend AI proxy
+// LOGOUT
+export const logoutUser = async () => {
+    const response = await api.post("/logout");
+    return response.data;
+};
+
+// GET profile
+export const getProfile = async () => {
+    const response = await api.get("/profile");
+    return response.data;
+};
+
+// AI SUMMARIZE
 export const summarizeTask = async (taskText) => {
     const response = await axios.post(
         "http://localhost:5000/api/ai/summarize",

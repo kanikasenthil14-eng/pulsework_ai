@@ -4,3 +4,67 @@
 {"level":"info","message":{"event":"socket_disconnected","userId":"6b1661f9f9924d3e3ea3c6d1","userName":"kanika s"},"timestamp":"2026-12-08T03:35:44.221Z"}
 {"level":"info","message":{"event":"socket_connected","userId":"6b1661f9f9924d3e3ea3c6d1","userName":"kanika s"},"timestamp":"2026-12-08T03:35:44.236Z"}
 {"level":"info","message":{"event":"socket_disconnected","userId":"6b1661f9f9924d3e3ea3c6d1","userName":"kanika s"},"timestamp":"2026-12-08T03:35:46.759Z"}
+{"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T04:08:34.498Z"}
+{"level":"info","message":{"description":"Test User logged in","event":"user_login","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T04:08:34.627Z"}
+{"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T04:09:04.534Z"}
+{"level":"info","message":{"description":"Test User logged in","event":"user_login","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T04:09:04.655Z"}
+{"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T04:23:01.912Z"}
+{"level":"info","message":{"description":"Test User logged in","event":"user_login","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T04:23:03.467Z"}
+{"level":"info","message":{"event":"socket_connected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T04:23:35.754Z"}
+{"level":"info","message":{"event":"socket_connected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T08:38:31.549Z"}
+{"level":"info","message":{"event":"socket_connected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T08:38:48.847Z"}
+{"level":"info","message":{"event":"socket_disconnected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T08:38:59.844Z"}
+{"level":"info","message":{"event":"socket_connected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T08:39:04.189Z"}
+{"level":"info","message":{"event":"socket_disconnected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T08:39:05.485Z"}
+{"level":"info","message":{"event":"user_login","role":"user","userId":"6b17c2d7e00d3acfc350e740","userName":"baby"},"timestamp":"2026-12-08T08:42:19.344Z"}
+{"level":"info","message":{"description":"baby logged in","event":"user_login","userId":"6b17c2d7e00d3acfc350e740","userName":"baby"},"timestamp":"2026-12-08T08:42:20.882Z"}
+{"level":"info","message":{"event":"user_login","role":"user","userId":"6b17c2d7e00d3acfc350e740","userName":"baby"},"timestamp":"2026-12-08T08:43:37.986Z"}
+{"level":"info","message":{"description":"baby logged in","event":"user_login","userId":"6b17c2d7e00d3acfc350e740","userName":"baby"},"timestamp":"2026-12-08T08:43:39.431Z"}
+{"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T08:44:07.771Z"}
+{"level":"info","message":{"description":"Test User logged in","event":"user_login","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T08:44:07.868Z"}
+{"level":"info","message":{"event":"socket_connected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T08:44:10.754Z"}
+{"level":"info","message":{"event":"socket_disconnected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T08:44:15.338Z"}
+{"level":"info","message":{"event":"socket_connected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T08:44:25.395Z"}
+{"level":"info","message":{"event":"socket_disconnected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T08:44:38.128Z"}
+{"level":"info","message":{"event":"socket_connected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T08:45:14.367Z"}
+{"level":"info","message":{"event":"socket_disconnected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T08:45:19.802Z"}
+{"level":"info","message":{"event":"socket_connected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T08:45:21.284Z"}
+{"level":"info","message":{"event":"socket_disconnected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T08:45:26.975Z"}
+{"level":"info","message":{"event":"user_login","role":"user","userId":"6b17c2d7e00d3acfc350e740","userName":"baby"},"timestamp":"2026-12-08T08:45:50.498Z"}
+{"level":"info","message":{"description":"baby logged in","event":"user_login","userId":"6b17c2d7e00d3acfc350e740","userName":"baby"},"timestamp":"2026-12-08T08:45:50.633Z"}
+{"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T16:14:36.922Z"}
+{"level":"info","message":{"description":"Test User logged in","event":"user_login","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T16:14:38.201Z"}
+{"level":"info","message":{"event":"socket_connected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T16:16:38.907Z"}
+{"level":"info","message":{"event":"socket_connected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T16:16:43.328Z"}
+{"level":"info","message":{"event":"socket_disconnected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-08T16:16:46.614Z"}
+{"level":"info","message":{"event":"socket_connected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-09T07:33:53.761Z"}
+{"level":"info","message":{"event":"user_login","role":"user","userId":"6b17c2d7e00d3acfc350e740","userName":"baby"},"timestamp":"2026-12-09T07:34:25.523Z"}
+{"level":"info","message":{"description":"baby logged in","event":"user_login","userId":"6b17c2d7e00d3acfc350e740","userName":"baby"},"timestamp":"2026-12-09T07:34:25.676Z"}
+{"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-09T07:39:37.804Z"}
+{"level":"info","message":{"description":"Test User logged in","event":"user_login","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-09T07:39:37.981Z"}
+{"level":"info","message":{"description":"Added furniture: wooden chair","event":"furniture_added","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T03:22:34.293Z"}
+{"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T09:13:23.167Z"}
+{"level":"info","message":{"description":"Test User logged in","event":"user_login","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T09:13:23.261Z"}
+{"level":"info","message":{"event":"user_login","role":"user","userId":"6b17c2d7e00d3acfc350e740","userName":"baby"},"timestamp":"2026-12-10T09:14:14.647Z"}
+{"level":"info","message":{"description":"baby logged in","event":"user_login","userId":"6b17c2d7e00d3acfc350e740","userName":"baby"},"timestamp":"2026-12-10T09:14:14.735Z"}
+{"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T09:48:13.956Z"}
+{"level":"info","message":{"description":"Test User logged in","event":"user_login","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T09:48:14.089Z"}
+{"level":"info","message":{"event":"socket_connected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T09:52:24.071Z"}
+{"level":"info","message":{"event":"socket_disconnected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T09:52:31.778Z"}
+{"level":"info","message":{"event":"socket_connected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T09:52:58.168Z"}
+{"level":"info","message":{"event":"socket_disconnected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T09:59:04.797Z"}
+{"level":"info","message":{"event":"user_login","role":"user","userId":"6b17c2d7e00d3acfc350e740","userName":"baby"},"timestamp":"2026-12-10T09:59:31.230Z"}
+{"level":"info","message":{"description":"baby logged in","event":"user_login","userId":"6b17c2d7e00d3acfc350e740","userName":"baby"},"timestamp":"2026-12-10T09:59:31.641Z"}
+{"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T10:01:43.301Z"}
+{"level":"info","message":{"description":"Test User logged in","event":"user_login","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T10:01:43.744Z"}
+{"level":"info","message":{"event":"user_login","role":"user","userId":"6b17c2d7e00d3acfc350e740","userName":"baby"},"timestamp":"2026-12-10T10:17:35.385Z"}
+{"level":"info","message":{"description":"baby logged in","event":"user_login","userId":"6b17c2d7e00d3acfc350e740","userName":"baby"},"timestamp":"2026-12-10T10:17:36.278Z"}
+{"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T14:24:14.704Z"}
+{"level":"info","message":{"description":"Test User logged in","event":"user_login","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T14:24:14.843Z"}
+{"level":"info","message":{"description":"Added furniture: table","event":"furniture_added","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T14:26:29.199Z"}
+{"level":"info","message":{"event":"socket_connected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T14:29:05.626Z"}
+{"level":"info","message":{"event":"socket_disconnected","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T14:29:14.480Z"}
+{"level":"info","message":{"event":"user_login","role":"user","userId":"6b17c2d7e00d3acfc350e740","userName":"baby"},"timestamp":"2026-12-10T14:29:30.824Z"}
+{"level":"info","message":{"description":"baby logged in","event":"user_login","userId":"6b17c2d7e00d3acfc350e740","userName":"baby"},"timestamp":"2026-12-10T14:29:30.901Z"}
+{"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T14:32:11.275Z"}
+{"level":"info","message":{"description":"Test User logged in","event":"user_login","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T14:32:11.359Z"}

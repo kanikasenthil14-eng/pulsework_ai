@@ -1,51 +1,33 @@
 import React, { useState } from "react";
-
 import { registerStudent } from "../services/FurnitureApi";
 import { Button } from "../components/ui/button";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function Register() {
 
     const [form, setForm] = useState({
         name: "",
         email: "",
+        phone: "",
         password: ""
     });
 
+    const navigate = useNavigate();
+
     const handleChange = (e) => {
-
-        setForm({
-            ...form,
-            [e.target.name]: e.target.value
-        });
-
+        setForm({ ...form, [e.target.name]: e.target.value });
     };
 
     const handleSubmit = async (e) => {
-
         e.preventDefault();
 
         try {
-
             const response = await registerStudent(form);
-
             alert(response.message);
-
-            setForm({
-                name: "",
-                email: "",
-                password: ""
-            });
-
+            navigate("/login");
         } catch (error) {
-
-            alert(
-                error.response?.data?.message ||
-                "Registration failed"
-            );
-
+            alert(error.response?.data?.message || "Registration failed");
         }
-
     };
 
     return (
@@ -55,10 +37,7 @@ function Register() {
                 User Registration
             </h2>
 
-            <form
-                onSubmit={handleSubmit}
-                className="flex flex-col gap-4"
-            >
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
 
                 <input
                     name="name"
@@ -81,9 +60,18 @@ function Register() {
                 />
 
                 <input
+                    name="phone"
+                    type="tel"
+                    placeholder="Enter Phone Number"
+                    value={form.phone}
+                    onChange={handleChange}
+                    className="border p-2 rounded"
+                />
+
+                <input
                     name="password"
                     type="password"
-                    placeholder="Enter Password"
+                    placeholder="Enter Password (min 6 characters)"
                     value={form.password}
                     onChange={handleChange}
                     minLength="6"

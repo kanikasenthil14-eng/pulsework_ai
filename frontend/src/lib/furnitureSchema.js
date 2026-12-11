@@ -7,15 +7,21 @@ const furnitureSchema = z.object({
         .max(50, "Furniture name is too long")
         .trim(),
 
+    category: z.string()
+        .min(2, "Please enter a category")
+        .trim(),
+
     condition: z.enum(
         ["Excellent", "Good", "Fair"],
-        {
-            message: "Please select furniture condition"
-        }
+        { message: "Please select furniture condition" }
     ),
 
     material: z.string()
         .min(2, "Please enter material")
+        .trim(),
+
+    description: z.string()
+        .min(5, "Please enter a description")
         .trim(),
 
     price: z.coerce.number()

@@ -1,6 +1,7 @@
 import Activity from "./model/Activity.js";
 import ChatMessage from "./model/ChatMessage.js";
 import logger from "./utils/logger.js";
+import sanitizeOutput from "./utils/sanitizeOutput.js";
 
 // This function receives the io instance from server.js and sets up all events
 const setupSocket = (io) => {
@@ -43,8 +44,9 @@ const setupSocket = (io) => {
         // Handle incoming chat messages from the client
         socket.on("send_message", async (data) => {
 
+            // Sanitize message text to strip any HTML before saving
             const text = typeof data?.message === "string"
-                ? data.message.trim()
+                ? sanitizeOutput(data.message)
                 : "";
 
             if (!text || text.length > 500) {
