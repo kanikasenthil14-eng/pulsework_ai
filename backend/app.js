@@ -1,3 +1,4 @@
+
 import express from "express";
 import helmet from "helmet";
 import cors from "cors";
@@ -9,8 +10,9 @@ import errorHandler from "./middleware/errorHandler.js";
 
 const app = express();
 
+// CORS configuration for local development and deployment
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
     credentials: true
 }));
 
@@ -23,7 +25,7 @@ app.use(cookieParser());
 // Security headers
 app.use(helmet());
 
-// Test route
+// Backend test route
 app.get("/api/test", (req, res) => {
     res.status(200).json({
         message: "Backend is working"

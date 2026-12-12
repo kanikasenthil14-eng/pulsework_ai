@@ -1,3 +1,4 @@
+
 import dotenv from "dotenv";
 dotenv.config();
 
@@ -12,32 +13,38 @@ import { setIo } from "./utils/workspaceActivity.js";
 
 const PORT = process.env.PORT || 5000;
 
-// Wrap Express app in a plain HTTP server so Socket.io can attach to it
+// Create HTTP server
 const server = createServer(app);
 
-// Attach Socket.io to the HTTP server
+// Attach Socket.IO
 const io = new Server(server, {
     cors: {
-        origin: "http://localhost:5173",
+        origin: process.env.CLIENT_URL || "http://localhost:5173",
         credentials: true
     }
 });
 
-// Authenticate every socket connection using JWT cookie
+// Authenticate socket connections
 io.use(socketAuth);
 
-// Register all socket events (chat, activity feed)
+// Register socket events
 setupSocket(io);
 
-// Make io available to the activity broadcaster
+// Make io available to activity broadcaster
 setIo(io);
 
 async function startServer() {
-    await connectDB();
+    try {
+        await connectDB();
 
-    server.listen(PORT, () => {
-        console.log(`Server running on Port ${PORT}`);
-    });
+        server.listen(PORT, () => {
+            console.log(`Server running on Port ${PORT}`);
+        });
+
+    } catch (error) {
+        console.error("Server startup failed:", error.message);
+        process.exit(1);
+    }
 }
 
 startServer();
