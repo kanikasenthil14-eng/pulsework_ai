@@ -68,3 +68,35 @@
 {"level":"info","message":{"description":"baby logged in","event":"user_login","userId":"6b17c2d7e00d3acfc350e740","userName":"baby"},"timestamp":"2026-12-10T14:29:30.901Z"}
 {"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T14:32:11.275Z"}
 {"level":"info","message":{"description":"Test User logged in","event":"user_login","userId":"6b1592e0c3ab4a298c674631","userName":"Test User"},"timestamp":"2026-12-10T14:32:11.359Z"}
+{"level":"info","message":{"event":"user_login","role":"user","userId":"6b1c19407e9cecc78721fe4b","userName":"Kanika S"},"timestamp":"2026-12-11T15:39:54.181Z"}
+{"level":"info","message":{"description":"Kanika S logged in","event":"user_login","userId":"6b1c19407e9cecc78721fe4b","userName":"Kanika S"},"timestamp":"2026-12-11T15:39:54.501Z"}
+{"level":"info","message":{"event":"user_login","role":"user","userId":"6b1c19997e9cecc78721fe4d","userName":"senthil"},"timestamp":"2026-12-11T15:42:21.911Z"}
+{"level":"info","message":{"description":"senthil logged in","event":"user_login","userId":"6b1c19997e9cecc78721fe4d","userName":"senthil"},"timestamp":"2026-12-11T15:42:22.073Z"}
+{"level":"info","message":{"event":"user_login","role":"user","userId":"6b1c1a057e9cecc78721fe4f","userName":"baby"},"timestamp":"2026-12-11T15:43:24.981Z"}
+{"level":"info","message":{"description":"baby logged in","event":"user_login","userId":"6b1c1a057e9cecc78721fe4f","userName":"baby"},"timestamp":"2026-12-11T15:43:25.157Z"}
+{"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1c19407e9cecc78721fe4b","userName":"Kanika S"},"timestamp":"2026-12-11T15:44:36.479Z"}
+{"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1c19407e9cecc78721fe4b","userName":"Kanika S"},"timestamp":"2026-12-11T15:44:41.421Z"}
+{"level":"info","message":{"description":"Kanika S logged in","event":"user_login","userId":"6b1c19407e9cecc78721fe4b","userName":"Kanika S"},"timestamp":"2026-12-11T15:44:42.123Z"}
+{"level":"info","message":{"description":"Kanika S logged in","event":"user_login","userId":"6b1c19407e9cecc78721fe4b","userName":"Kanika S"},"timestamp":"2026-12-11T15:44:42.532Z"}
+{"level":"info","message":{"description":"Added furniture: table","event":"furniture_added","userId":"6b1c19407e9cecc78721fe4b","userName":"Kanika S"},"timestamp":"2026-12-11T15:45:38.203Z"}
+{"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1c19997e9cecc78721fe4d","userName":"senthil"},"timestamp":"2026-12-11T15:46:22.128Z"}
+{"level":"info","message":{"description":"senthil logged in","event":"user_login","userId":"6b1c19997e9cecc78721fe4d","userName":"senthil"},"timestamp":"2026-12-11T15:46:22.248Z"}
+{"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1c19407e9cecc78721fe4b","userName":"Kanika S"},"timestamp":"2026-12-11T15:52:54.824Z"}
+{"level":"info","message":{"description":"Kanika S logged in","event":"user_login","userId":"6b1c19407e9cecc78721fe4b","userName":"Kanika S"},"timestamp":"2026-12-11T15:52:55.077Z"}
+{"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1c19407e9cecc78721fe4b","userName":"Kanika S"},"timestamp":"2026-12-11T15:58:34.410Z"}
+{"level":"info","message":{"description":"Kanika S logged in","event":"user_login","userId":"6b1c19407e9cecc78721fe4b","userName":"Kanika S"},"timestamp":"2026-12-11T15:58:34.529Z"}
+{"level":"info","message":{"event":"socket_connected","userId":"6b1c19407e9cecc78721fe4b","userName":"Kanika S"},"timestamp":"2026-12-11T16:02:27.904Z"}
+{"level":"info","message":{"event":"socket_disconnected","userId":"6b1c19407e9cecc78721fe4b","userName":"Kanika S"},"timestamp":"2026-12-11T16:02:34.311Z"}
+{"level":"info","message":{"event":"user_login","role":"user","userId":"6b1c1a057e9cecc78721fe4f","userName":"baby"},"timestamp":"2026-12-11T16:02:48.220Z"}
+{"level":"info","message":{"description":"baby logged in","event":"user_login","userId":"6b1c1a057e9cecc78721fe4f","userName":"baby"},"timestamp":"2026-12-11T16:02:48.326Z"}
+{"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1c19407e9cecc78721fe4b","userName":"Kanika S"},"timestamp":"2026-12-11T16:03:39.286Z"}
+{"level":"info","message":{"description":"Kanika S logged in","event":"user_login","userId":"6b1c19407e9cecc78721fe4b","userName":"Kanika S"},"timestamp":"2026-12-11T16:03:39.405Z"}
+{"level":"info","message":{"event":"socket_connected","userId":"6b1c19407e9cecc78721fe4b","userName":"Kanika S"},"timestamp":"2026-12-11T16:05:06.870Z"}
+{"level":"info","message":{"event":"socket_disconnected","userId":"6b1c19407e9cecc78721fe4b","userName":"Kanika S"},"timestamp":"2026-12-11T16:05:09.441Z"}
+{"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1c9dff1ff4caf60a92e64e","userName":"Jest Test Admin"},"timestamp":"2026-12-12T01:06:07.354Z"}
+{"level":"info","message":{"description":"Jest Test Admin logged in","event":"user_login","userId":"6b1c9dff1ff4caf60a92e64e","userName":"Jest Test Admin"},"timestamp":"2026-12-12T01:06:07.421Z"}
+{"level":"info","message":{"description":"Added furniture: Jest Test Chair","event":"furniture_added","userId":"6b1c9dff1ff4caf60a92e64e","userName":"Jest Test Admin"},"timestamp":"2026-12-12T01:06:07.674Z"}
+{"level":"info","message":{"description":"Added furniture: Jest Test Chair","event":"furniture_added","userId":"6b1c9dff1ff4caf60a92e64e","userName":"Jest Test Admin"},"timestamp":"2026-12-12T01:06:07.815Z"}
+{"level":"info","message":{"description":"Updated furniture: Updated Jest Chair","event":"furniture_updated","userId":"6b1c9dff1ff4caf60a92e64e","userName":"Jest Test Admin"},"timestamp":"2026-12-12T01:06:08.023Z"}
+{"level":"info","message":{"description":"Added furniture: Jest Test Chair","event":"furniture_added","userId":"6b1c9dff1ff4caf60a92e64e","userName":"Jest Test Admin"},"timestamp":"2026-12-12T01:06:08.168Z"}
+{"level":"info","message":{"description":"Deleted furniture: Jest Test Chair","event":"furniture_deleted","userId":"6b1c9dff1ff4caf60a92e64e","userName":"Jest Test Admin"},"timestamp":"2026-12-12T01:06:08.356Z"}
