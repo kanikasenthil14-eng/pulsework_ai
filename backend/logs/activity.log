@@ -107,3 +107,10 @@
 {"level":"info","message":{"description":"Updated furniture: Updated Jest Chair","event":"furniture_updated","userId":"6b1ca0ae56f7589d3022288e","userName":"Jest Test Admin"},"timestamp":"2026-12-12T01:17:35.074Z"}
 {"level":"info","message":{"description":"Added furniture: Jest Test Chair","event":"furniture_added","userId":"6b1ca0ae56f7589d3022288e","userName":"Jest Test Admin"},"timestamp":"2026-12-12T01:17:35.221Z"}
 {"level":"info","message":{"description":"Deleted furniture: Jest Test Chair","event":"furniture_deleted","userId":"6b1ca0ae56f7589d3022288e","userName":"Jest Test Admin"},"timestamp":"2026-12-12T01:17:35.423Z"}
+{"level":"info","message":{"event":"user_login","role":"admin","userId":"6b1ce4fdb5453f98f6a3fe59","userName":"Jest Test Admin"},"timestamp":"2026-12-12T06:09:01.478Z"}
+{"level":"info","message":{"description":"Jest Test Admin logged in","event":"user_login","userId":"6b1ce4fdb5453f98f6a3fe59","userName":"Jest Test Admin"},"timestamp":"2026-12-12T06:09:01.480Z"}
+{"level":"info","message":{"description":"Added furniture: Jest Test Chair","event":"furniture_added","userId":"6b1ce4fdb5453f98f6a3fe59","userName":"Jest Test Admin"},"timestamp":"2026-12-12T06:09:01.698Z"}
+{"level":"info","message":{"description":"Added furniture: Jest Test Chair","event":"furniture_added","userId":"6b1ce4fdb5453f98f6a3fe59","userName":"Jest Test Admin"},"timestamp":"2026-12-12T06:09:01.889Z"}
+{"level":"info","message":{"description":"Updated furniture: Updated Jest Chair","event":"furniture_updated","userId":"6b1ce4fdb5453f98f6a3fe59","userName":"Jest Test Admin"},"timestamp":"2026-12-12T06:09:02.117Z"}
+{"level":"info","message":{"description":"Added furniture: Jest Test Chair","event":"furniture_added","userId":"6b1ce4fdb5453f98f6a3fe59","userName":"Jest Test Admin"},"timestamp":"2026-12-12T06:09:02.276Z"}
+{"level":"info","message":{"description":"Deleted furniture: Jest Test Chair","event":"furniture_deleted","userId":"6b1ce4fdb5453f98f6a3fe59","userName":"Jest Test Admin"},"timestamp":"2026-12-12T06:09:02.504Z"}
