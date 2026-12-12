@@ -16,10 +16,10 @@ const checkStatus = () => {
             let status = Math.random() > 0.5;
 
             if (status) {
-                resolve("System is Online");
+                resolve("System is Online now");
             }
             else {
-                reject("System is Offline");
+                reject("System is Offline now");
             }
 
         }, 2000);
