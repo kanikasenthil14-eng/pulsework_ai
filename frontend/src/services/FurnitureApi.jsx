@@ -1,6 +1,12 @@
+
 import axios from "axios";
 
-const API_URL = "http://localhost:5000/api/furniture";
+// Backend URL from environment variable
+const BACKEND_URL = (
+    import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
+
+const API_URL = `${BACKEND_URL}/api/furniture`;
 
 // Axios instance with cookie support
 const api = axios.create({
@@ -26,37 +32,37 @@ export const getFurnitureById = async (id) => {
     return response.data;
 };
 
-// GET - Get seller info for a furniture item
+// GET - Get seller info
 export const getSellerInfo = async (id) => {
     const response = await api.get(`/${id}/seller`);
     return response.data;
 };
 
-// GET - Get my furniture (admin only)
+// GET - Get my furniture
 export const getMyFurniture = async () => {
     const response = await api.get("/my-furniture");
     return response.data;
 };
 
-// POST - Add furniture (admin only)
+// POST - Add furniture
 export const addFurniture = async (furniture) => {
     const response = await api.post("/", furniture);
     return response.data;
 };
 
-// PUT - Update furniture (admin only)
+// PUT - Update furniture
 export const updateFurniture = async (id, furniture) => {
     const response = await api.put(`/${id}`, furniture);
     return response.data;
 };
 
-// PATCH - Update availability (admin only)
+// PATCH - Update availability
 export const updateAvailability = async (id, availability) => {
     const response = await api.patch(`/${id}/availability`, { availability });
     return response.data;
 };
 
-// DELETE - Delete furniture (admin only)
+// DELETE - Delete furniture
 export const deleteFurniture = async (id) => {
     const response = await api.delete(`/${id}`);
     return response.data;
@@ -89,7 +95,7 @@ export const getProfile = async () => {
 // AI SUMMARIZE
 export const summarizeTask = async (taskText) => {
     const response = await axios.post(
-        "http://localhost:5000/api/ai/summarize",
+        `${BACKEND_URL}/api/ai/summarize`,
         { taskText },
         { withCredentials: true }
     );
