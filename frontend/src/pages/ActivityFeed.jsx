@@ -11,9 +11,12 @@ const ActivityFeed = () => {
     useEffect(() => {
 
         // Connect to backend Socket.io - cookie is sent automatically
-        const socket = io("http://localhost:5000", {
-            withCredentials: true
-        });
+       const socket = io(
+    import.meta.env.VITE_SOCKET_URL || "http://localhost:5000",
+    {
+        withCredentials: true
+    }
+);
 
         socket.on("connect", () => {
             setConnected(true);
